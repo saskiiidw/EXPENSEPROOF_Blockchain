@@ -24,20 +24,3 @@ Seluruh pengujian dijalankan secara langsung terhadap **MySQL (MariaDB 10.4.24)*
 
 ---
 
-## 3. Daftar Screenshot untuk Laporan Akademik (Minimal 35 Halaman)
-
-1. **Terminal 1:** Output `npx hardhat node` aktif beserta daftar akun uji lokal.
-2. **Terminal 2:** Output `npm run deploy:local` (alamat kontrak) dan `npm run service` (`http://127.0.0.1:3001`).
-3. **Terminal 3:** Hasil `npx hardhat test` (`7 passing`) dan `php artisan test` (`5 passed`).
-4. **phpMyAdmin / MySQL:** Struktur tabel `transactions` beserta komentar kolom berbahasa Indonesia.
-5. **UI — Dasbor:** Kartu statistik pemasukan/pengeluaran, status jaringan `TERHUBUNG`, alamat kontrak, dan blok terbaru.
-6. **UI — Input Transaksi:** Pengisian transaksi nominal `Rp75.000`.
-7. **UI — Detail Transaksi:** Status `TERDAFTAR ON-CHAIN`, JSON kanonis, hash SHA-256, dan catatan permanen (tanpa Edit/Hapus).
-8. **UI — Riwayat Transaksi:** Tabel transaksi lengkap beserta filter status dan tombol aksi `Detail` & `Verifikasi`.
-9. **UI — Verifikasi (Test 1 — `VALID`):** Banner hijau `VALID (ASLI)` dengan kecocokan dua hash.
-10. **phpMyAdmin / SQL (Test 2):** Query `UPDATE transactions SET amount = 150000.00` langsung pada MySQL.
-11. **UI — Verifikasi (Test 2 — `TAMPERED`):** Banner merah `TAMPERED (TERMANIPULASI)` menunjukkan `"amount": "150000.00"` berbeda dari hash on-chain.
-12. **UI — Verifikasi (Test 3 — `NOT FOUND`):** Hasil `NOT FOUND (TIDAK DITEMUKAN)` untuk ID fiktif.
-13. **API / Terminal (Test 4 — Duplikasi Ditolak):** Respons `HTTP 409 Conflict` / revert `TransactionAlreadyRegistered`.
-14. **UI — Blockchain Explorer & Detail On-Chain (Test 5):** Data asli di blockchain tetap utuh.
-15. **UI — Safe Retry & Catatan Koreksi:** Transaksi `failed` dengan tombol Retry serta transaksi koreksi yang mereferensikan ID transaksi asli.
