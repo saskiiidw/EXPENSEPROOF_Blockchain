@@ -1,0 +1,32 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/backend/vendor/
+/backend/node_modules/
+/blockchain/node_modules/
+
+# Generated application assets and runtime data
+/backend/public/build/
+/backend/public/hot
+/backend/bootstrap/cache/*
+!/backend/bootstrap/cache/.gitignore
+/backend/storage/**
+!/backend/storage/**/.gitignore
+/backend/database/*.sqlite
+/backend/database/*.sqlite-*
+
+# Generated blockchain files
+/blockchain/artifacts/
+/blockchain/cache/
+/blockchain/coverage/
+/blockchain/typechain-types/
+/blockchain/service/deployed-contract.json
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
