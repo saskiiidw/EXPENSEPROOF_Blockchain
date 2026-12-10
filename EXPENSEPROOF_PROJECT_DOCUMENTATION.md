@@ -1,14 +1,8 @@
 # Dokumentasi Teknis Proyek ExpenseProof
 
-Dokumen ini merupakan hasil audit source code dan hasil pengujian yang tersedia. Label informasi:
-
-- **TERVERIFIKASI:** ditemukan langsung pada source code, konfigurasi, atau hasil pengujian.
-- **BELUM DIVERIFIKASI:** belum berhasil diperiksa atau diuji secara langsung.
-- **BELUM TERSEDIA:** belum dibuat atau tidak ada bukti pendukung.
-
 ## 1. Ringkasan Proyek
 
-**TERVERIFIKASI:** ExpenseProof adalah aplikasi web hibrid *off-chain* dan *on-chain* untuk pencatatan transaksi keuangan dan deteksi manipulasi data. Laravel/MySQL menyimpan data lengkap transaksi, sedangkan smart contract `ExpenseProof.sol` menyimpan bukti minimal berupa ID transaksi, hash SHA-256 dalam `bytes32`, timestamp, alamat registrar, dan status keberadaan.
+ExpenseProof adalah aplikasi web hibrid *off-chain* dan *on-chain* untuk pencatatan transaksi keuangan dan deteksi manipulasi data. Laravel/MySQL menyimpan data lengkap transaksi, sedangkan smart contract `ExpenseProof.sol` menyimpan bukti minimal berupa ID transaksi, hash SHA-256 dalam `bytes32`, timestamp, alamat registrar, dan status keberadaan.
 
 Sistem bukan gateway pembayaran, dompet kripto, atau bank, melainkan demonstrasi akademik integritas data. Implementasi blockchain menggunakan node Ethereum lokal Hardhat dengan Chain ID `31337`; ini bukan jaringan publik yang terdesentralisasi.
 
@@ -384,11 +378,9 @@ VERIFIKASI(transactionCode):
 - Membaca kontrak, log event, daftar ID, block saat ini, dan bukti permanen.
 - Detail menampilkan tx hash, block, timestamp, registrar, dan referensi silang MySQL.
 
-Fitur yang belum selesai atau perlu pengujian UI tambahan: laporan PDF, export, autentikasi/otorisasi pengguna, notifikasi, dan edit/hapus biasa. Tidak ditemukan implementasi fitur tersebut pada route atau view.
-
 ## 11. Hasil Pengujian
 
-### Pengujian aktual yang dijalankan saat audit
+### Pengujian aktual yang dijalankan 
 
 | Pengujian | Hasil Aktual | Status |
 |---|---|---|
@@ -399,18 +391,6 @@ Fitur yang belum selesai atau perlu pengujian UI tambahan: laporan PDF, export, 
 | Uji render halaman inti | Dashboard, riwayat, input, verifikasi, explorer status 200 | TERVERIFIKASI |
 | Uji route edit/delete | DELETE/PUT/PATCH tidak tersedia (405) | TERVERIFIKASI |
 
-Percobaan Laravel awal tanpa konfigurasi PATH Herd gagal karena shell memakai PHP `7.4.29`. Pengujian ulang dengan Herd PHP `8.4.20` berhasil.
-
-### Pengujian integrasi yang dicatat pada dokumen proyek
-
-| Pengujian | Bukti yang Dicatat | Status |
-|---|---|---|
-| Registrasi Rp75.000 | ID `TXN-20261207-FDLGLI`, hash `93141c4d048be14d6def935b20bb2cc1489cc6ba383872e086f2f310d0840ae6`, block `#2`, hasil VALID | TERVERIFIKASI pada hasil pengujian terdokumentasi |
-| Manipulasi MySQL | Amount `75000.00` menjadi `150000.00`, hasil TAMPERED | TERVERIFIKASI pada hasil pengujian terdokumentasi |
-| ID tidak ditemukan | `TXN-99999999-NOTFND`, hasil NOT FOUND | TERVERIFIKASI pada hasil pengujian terdokumentasi |
-| Registrasi duplikat | HTTP 409 / custom error `TransactionAlreadyRegistered` | TERVERIFIKASI pada hasil pengujian serta Hardhat test |
-| Konsistensi explorer | Hash on-chain tetap sama setelah manipulasi MySQL | TERVERIFIKASI pada hasil pengujian terdokumentasi |
-| Retry aman | Status `failed` menjadi `registered` setelah layanan dinyalakan | TERVERIFIKASI pada hasil pengujian terdokumentasi |
 
 
 ## 12. Keamanan dan Keterbatasan
